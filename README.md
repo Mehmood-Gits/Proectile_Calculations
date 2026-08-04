@@ -2,6 +2,44 @@
 
 A robust, validated physics calculator for 2-D projectile motion with interactive CLI, visualization, and comprehensive testing.
 
+---
+
+## 📥 Get All Files With One Command
+
+Don't want to clone? Run **one** of these commands inside the folder where you want the files,
+and **every file from this repository** will be pasted into it.
+
+### Linux / macOS / Git Bash
+
+```bash
+curl -L https://github.com/Mehmood-Gits/Projectile_Calculations/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1
+```
+
+### Windows (PowerShell)
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $z="$env:TEMP\pc.zip"; $d="$env:TEMP\pc"; Invoke-WebRequest "https://github.com/Mehmood-Gits/Projectile_Calculations/archive/refs/heads/main.zip" -OutFile $z; Expand-Archive $z -DestinationPath $d -Force; Copy-Item "$d\Projectile_Calculations-main\*" . -Recurse -Force; Remove-Item $z, $d -Recurse -Force
+```
+
+### Any OS with Python (no git / curl / tar needed)
+
+```bash
+curl -L https://raw.githubusercontent.com/Mehmood-Gits/Projectile_Calculations/main/download_project.py -o download_project.py && python download_project.py
+```
+
+Windows PowerShell version of the same:
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest "https://raw.githubusercontent.com/Mehmood-Gits/Projectile_Calculations/main/download_project.py" -OutFile download_project.py; python download_project.py
+```
+
+Or if you already have the script: just run `python download_project.py` (or `bash download_project.sh`)
+inside the target folder.
+
+After the files are in your folder, follow the **Quick Start** below to run the project.
+
+---
+
 ## Features
 
 - **Interactive CLI** for calculating height, range, time of flight, velocity components, angle, and distances
@@ -65,6 +103,8 @@ python -m pytest tests/test_projectiles.py -v
 Projectile_Calculations/
 ├── projectile_calculations.py   # Main interactive calculator + physics functions
 ├── visualize_trajectory.py     # High-quality trajectory plotting
+├── download_project.py         # One-command downloader (Python, cross-platform)
+├── download_project.sh         # One-command downloader (Linux/macOS/Git Bash)
 ├── tests/
 │   └── test_projectiles.py      # 17 unit tests (all passing)
 ├── visuals/
