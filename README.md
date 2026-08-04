@@ -24,17 +24,11 @@ curl -L https://github.com/Mehmood-Gits/Projectile_Calculations/archive/refs/hea
 ### Any OS with Python (no git / curl / tar needed)
 
 ```bash
-curl -L https://raw.githubusercontent.com/Mehmood-Gits/Projectile_Calculations/main/download_project.py -o download_project.py && python download_project.py
+python -c "import urllib.request as u, zipfile as z, io, tempfile, os, shutil; t=tempfile.mkdtemp(); z.ZipFile(io.BytesIO(u.urlopen('https://github.com/Mehmood-Gits/Projectile_Calculations/archive/refs/heads/main.zip').read())).extractall(t); s=os.path.join(t, os.listdir(t)[0]); [shutil.move(os.path.join(s,n), n) for n in os.listdir(s)]; shutil.rmtree(t); print('Done! All repository files copied into this folder.')"
 ```
 
-Windows PowerShell version of the same:
-
-```powershell
-[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest "https://raw.githubusercontent.com/Mehmood-Gits/Projectile_Calculations/main/download_project.py" -OutFile download_project.py; python download_project.py
-```
-
-Or if you already have the script: just run `python download_project.py` (or `bash download_project.sh`)
-inside the target folder.
+> Tip: once you have the repo files, you can re-download them any time by running
+> `python download_project.py` (or `bash download_project.sh`) inside the target folder.
 
 After the files are in your folder, follow the **Quick Start** below to run the project.
 
